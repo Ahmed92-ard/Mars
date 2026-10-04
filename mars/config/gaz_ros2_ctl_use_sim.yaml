@@ -1,0 +1,4 @@
+# gaz_ros2_ctl_use_sim.yaml — ROS 2 / Nav2 system configuration parameters.
+controller_manager:
+  ros__parameters:
+    use_sim_time: true

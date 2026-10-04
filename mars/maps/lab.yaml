@@ -1,0 +1,8 @@
+# lab.yaml — ROS 2 / Nav2 system configuration parameters.
+image: lab.pgm
+mode: trinary
+resolution: 0.050
+origin: [-4.557, -10.380, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

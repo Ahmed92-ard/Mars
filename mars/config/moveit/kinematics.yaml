@@ -1,0 +1,9 @@
+# kinematics.yaml — ROS 2 / Nav2 system configuration parameters.
+manipulator:
+  kinematics_solver: pick_ik/PickIkPlugin
+  kinematics_solver_timeout: 0.2
+  kinematics_solver_attempts: 10
+  position_scale: 1.0
+  rotation_scale: 0.0           # zero weight on default rotation to allow position-only/relaxed orientation goals
+  approximate: true           # return best-effort solution, don't fail
+  mode: global                # global search (like DLS with random restarts)

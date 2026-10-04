@@ -1,0 +1,785 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="warehouse_so101">
+
+    <!-- =========================
+         SIMULATION / LIGHTING
+         ========================= -->
+    <gravity>0 0 -9.81</gravity>
+
+    <physics name="1ms" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <scene>
+      <ambient>0.5 0.5 0.5 1</ambient>
+      <background>0.8 0.82 0.85 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <plugin
+      filename="gz-sim-physics-system"
+      name="gz::sim::systems::Physics"/>
+
+    <plugin
+      filename="gz-sim-user-commands-system"
+      name="gz::sim::systems::UserCommands"/>
+
+    <plugin
+      filename="gz-sim-scene-broadcaster-system"
+      name="gz::sim::systems::SceneBroadcaster"/>
+
+    <plugin
+    filename="gz-sim-sensors-system"
+    name="gz::sim::systems::Sensors">
+    <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <!-- =========================
+         MATERIALS
+         ========================= -->
+    <material name="floor_material">
+      <ambient>0.25 0.25 0.28 1</ambient>
+      <diffuse>0.35 0.35 0.38 1</diffuse>
+    </material>
+
+    <material name="wall_material">
+      <ambient>0.55 0.55 0.58 1</ambient>
+      <diffuse>0.70 0.70 0.73 1</diffuse>
+    </material>
+
+    <material name="shelf_frame">
+      <ambient>0.10 0.15 0.25 1</ambient>
+      <diffuse>0.15 0.25 0.40 1</diffuse>
+    </material>
+
+    <material name="shelf_deck">
+      <ambient>0.30 0.32 0.35 1</ambient>
+      <diffuse>0.45 0.48 0.52 1</diffuse>
+    </material>
+
+    <material name="workbench_mat">
+      <ambient>0.20 0.20 0.22 1</ambient>
+      <diffuse>0.35 0.35 0.38 1</diffuse>
+    </material>
+
+    <material name="tote_mat">
+      <ambient>0.12 0.18 0.22 1</ambient>
+      <diffuse>0.20 0.30 0.38 1</diffuse>
+    </material>
+
+    <!-- Cube Materials -->
+    <material name="cube_red">
+      <ambient>0.70 0.08 0.05 1</ambient>
+      <diffuse>0.95 0.12 0.08 1</diffuse>
+    </material>
+
+    <material name="cube_blue">
+      <ambient>0.05 0.25 0.75 1</ambient>
+      <diffuse>0.08 0.40 0.98 1</diffuse>
+    </material>
+
+    <material name="cube_green">
+      <ambient>0.05 0.55 0.15 1</ambient>
+      <diffuse>0.08 0.80 0.22 1</diffuse>
+    </material>
+
+    <material name="cube_yellow">
+      <ambient>0.80 0.60 0.02 1</ambient>
+      <diffuse>0.98 0.80 0.05 1</diffuse>
+    </material>
+
+    <material name="cube_orange">
+      <ambient>0.85 0.35 0.02 1</ambient>
+      <diffuse>0.98 0.45 0.05 1</diffuse>
+    </material>
+
+    <material name="cube_cyan">
+      <ambient>0.02 0.65 0.70 1</ambient>
+      <diffuse>0.05 0.85 0.90 1</diffuse>
+    </material>
+
+    <!-- =========================
+         SUN & LIGHTING
+         ========================= -->
+    <light name="sun" type="directional">
+      <pose>0 0 8 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <direction>-0.3 0.2 -1</direction>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.25 0.25 0.25 1</specular>
+    </light>
+
+    <light name="aisle_light_1" type="point">
+      <pose>0 -1.5 2.2 0 0 0</pose>
+      <diffuse>0.9 0.9 0.95 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation><range>6</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.02</quadratic></attenuation>
+    </light>
+
+    <light name="aisle_light_2" type="point">
+      <pose>0 1.5 2.2 0 0 0</pose>
+      <diffuse>0.9 0.9 0.95 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation><range>6</range><constant>0.4</constant><linear>0.08</linear><quadratic>0.02</quadratic></attenuation>
+    </light>
+
+    <!-- =========================
+         FLOOR: 6m x 6m (Proportional Scale)
+         ========================= -->
+    <model name="warehouse_floor">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>6.0 6.0 0.10</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>6.0 6.0 0.10</size></box></geometry>
+          <material>
+            <ambient>0.25 0.25 0.28 1</ambient>
+            <diffuse>0.35 0.35 0.38 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <pose>0 0 -0.05 0 0 0</pose>
+    </model>
+
+    <!-- =========================
+         OUTER WALLS (1.5m Height)
+         ========================= -->
+    <model name="back_wall">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>6.0 0.15 1.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>6.0 0.15 1.5</size></box></geometry>
+          <material><ambient>0.55 0.55 0.58 1</ambient><diffuse>0.70 0.70 0.73 1</diffuse></material>
+        </visual>
+      </link>
+      <pose>0 2.925 0.75 0 0 0</pose>
+    </model>
+
+    <model name="left_wall">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.15 6.0 1.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.15 6.0 1.5</size></box></geometry>
+          <material><ambient>0.55 0.55 0.58 1</ambient><diffuse>0.70 0.70 0.73 1</diffuse></material>
+        </visual>
+      </link>
+      <pose>-2.925 0 0.75 0 0 0</pose>
+    </model>
+
+    <model name="right_wall">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.15 6.0 1.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.15 6.0 1.5</size></box></geometry>
+          <material><ambient>0.55 0.55 0.58 1</ambient><diffuse>0.70 0.70 0.73 1</diffuse></material>
+        </visual>
+      </link>
+      <pose>2.925 0 0.75 0 0 0</pose>
+    </model>
+
+    <model name="front_wall_left">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>2.1 0.15 1.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>2.1 0.15 1.5</size></box></geometry>
+          <material><ambient>0.55 0.55 0.58 1</ambient><diffuse>0.70 0.70 0.73 1</diffuse></material>
+        </visual>
+      </link>
+      <pose>-1.875 -2.925 0.75 0 0 0</pose>
+    </model>
+
+    <model name="front_wall_right">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>2.1 0.15 1.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>2.1 0.15 1.5</size></box></geometry>
+          <material><ambient>0.55 0.55 0.58 1</ambient><diffuse>0.70 0.70 0.73 1</diffuse></material>
+        </visual>
+      </link>
+      <pose>1.875 -2.925 0.75 0 0 0</pose>
+    </model>
+
+    <!-- =========================
+         PROPERLY STACKED WAREHOUSE SHELVES
+         3-Tier Shelves (0.4m depth, 3.4m length, 1.2m height)
+         Clear 1.8m Central Driving Aisle
+         ========================= -->
+
+    <!-- LEFT SHELF BANK -->
+    <model name="shelf_left">
+      <static>true</static>
+      <pose>-1.10 0 0 0 0 0</pose>
+
+      <!-- Uprights -->
+      <link name="upright_1"><collision name="c"><geometry><box><size>0.04 0.04 1.20</size></box></geometry></collision><visual name="v"><geometry><box><size>0.04 0.04 1.20</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual><pose>-0.18 -1.60 0.60 0 0 0</pose></link>
+      <link name="upright_2"><collision name="c"><geometry><box><size>0.04 0.04 1.20</size></box></geometry></collision><visual name="v"><geometry><box><size>0.04 0.04 1.20</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual><pose>0.18 -1.60 0.60 0 0 0</pose></link>
+      <link name="upright_3"><collision name="c"><geometry><box><size>0.04 0.04 1.20</size></box></geometry></collision><visual name="v"><geometry><box><size>0.04 0.04 1.20</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual><pose>-0.18 0.0 0.60 0 0 0</pose></link>
+      <link name="upright_4"><collision name="c"><geometry><box><size>0.04 0.04 1.20</size></box></geometry></collision><visual name="v"><geometry><box><size>0.04 0.04 1.20</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual><pose>0.18 0.0 0.60 0 0 0</pose></link>
+      <link name="upright_5"><collision name="c"><geometry><box><size>0.04 0.04 1.20</size></box></geometry></collision><visual name="v"><geometry><box><size>0.04 0.04 1.20</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual><pose>-0.18 1.60 0.60 0 0 0</pose></link>
+      <link name="upright_6"><collision name="c"><geometry><box><size>0.04 0.04 1.20</size></box></geometry></collision><visual name="v"><geometry><box><size>0.04 0.04 1.20</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual><pose>0.18 1.60 0.60 0 0 0</pose></link>
+
+      <!-- Stacked Shelf Decks -->
+      <!-- Tier 1: Lower Deck (Z=0.20m, Top surface Z=0.215m) -->
+      <link name="deck_lower">
+        <collision name="collision"><geometry><box><size>0.40 3.40 0.03</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.40 3.40 0.03</size></box></geometry><material><ambient>0.30 0.32 0.35 1</ambient><diffuse>0.45 0.48 0.52 1</diffuse></material></visual>
+        <pose>0 0 0.20 0 0 0</pose>
+      </link>
+
+      <!-- Tier 2: Middle Deck (Z=0.50m, Top surface Z=0.515m) -->
+      <link name="deck_middle">
+        <collision name="collision"><geometry><box><size>0.40 3.40 0.03</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.40 3.40 0.03</size></box></geometry><material><ambient>0.30 0.32 0.35 1</ambient><diffuse>0.45 0.48 0.52 1</diffuse></material></visual>
+        <pose>0 0 0.50 0 0 0</pose>
+      </link>
+
+      <!-- Tier 3: Upper Deck (Z=0.80m, Top surface Z=0.815m) -->
+      <link name="deck_upper">
+        <collision name="collision"><geometry><box><size>0.40 3.40 0.03</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.40 3.40 0.03</size></box></geometry><material><ambient>0.30 0.32 0.35 1</ambient><diffuse>0.45 0.48 0.52 1</diffuse></material></visual>
+        <pose>0 0 0.80 0 0 0</pose>
+      </link>
+
+      <!-- Top Beam Header -->
+      <link name="top_header">
+        <collision name="collision"><geometry><box><size>0.40 3.40 0.04</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.40 3.40 0.04</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual>
+        <pose>0 0 1.15 0 0 0</pose>
+      </link>
+    </model>
+
+    <!-- RIGHT SHELF BANK -->
+    <model name="shelf_right">
+      <static>true</static>
+      <pose>1.10 0 0 0 0 0</pose>
+
+      <!-- Uprights -->
+      <link name="upright_1"><collision name="c"><geometry><box><size>0.04 0.04 1.20</size></box></geometry></collision><visual name="v"><geometry><box><size>0.04 0.04 1.20</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual><pose>-0.18 -1.60 0.60 0 0 0</pose></link>
+      <link name="upright_2"><collision name="c"><geometry><box><size>0.04 0.04 1.20</size></box></geometry></collision><visual name="v"><geometry><box><size>0.04 0.04 1.20</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual><pose>0.18 -1.60 0.60 0 0 0</pose></link>
+      <link name="upright_3"><collision name="c"><geometry><box><size>0.04 0.04 1.20</size></box></geometry></collision><visual name="v"><geometry><box><size>0.04 0.04 1.20</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual><pose>-0.18 0.0 0.60 0 0 0</pose></link>
+      <link name="upright_4"><collision name="c"><geometry><box><size>0.04 0.04 1.20</size></box></geometry></collision><visual name="v"><geometry><box><size>0.04 0.04 1.20</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual><pose>0.18 0.0 0.60 0 0 0</pose></link>
+      <link name="upright_5"><collision name="c"><geometry><box><size>0.04 0.04 1.20</size></box></geometry></collision><visual name="v"><geometry><box><size>0.04 0.04 1.20</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual><pose>-0.18 1.60 0.60 0 0 0</pose></link>
+      <link name="upright_6"><collision name="c"><geometry><box><size>0.04 0.04 1.20</size></box></geometry></collision><visual name="v"><geometry><box><size>0.04 0.04 1.20</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual><pose>0.18 1.60 0.60 0 0 0</pose></link>
+
+      <!-- Stacked Shelf Decks -->
+      <!-- Tier 1: Lower Deck (Z=0.20m, Top surface Z=0.215m) -->
+      <link name="deck_lower">
+        <collision name="collision"><geometry><box><size>0.40 3.40 0.03</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.40 3.40 0.03</size></box></geometry><material><ambient>0.30 0.32 0.35 1</ambient><diffuse>0.45 0.48 0.52 1</diffuse></material></visual>
+        <pose>0 0 0.20 0 0 0</pose>
+      </link>
+
+      <!-- Tier 2: Middle Deck (Z=0.50m, Top surface Z=0.515m) -->
+      <link name="deck_middle">
+        <collision name="collision"><geometry><box><size>0.40 3.40 0.03</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.40 3.40 0.03</size></box></geometry><material><ambient>0.30 0.32 0.35 1</ambient><diffuse>0.45 0.48 0.52 1</diffuse></material></visual>
+        <pose>0 0 0.50 0 0 0</pose>
+      </link>
+
+      <!-- Tier 3: Upper Deck (Z=0.80m, Top surface Z=0.815m) -->
+      <link name="deck_upper">
+        <collision name="collision"><geometry><box><size>0.40 3.40 0.03</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.40 3.40 0.03</size></box></geometry><material><ambient>0.30 0.32 0.35 1</ambient><diffuse>0.45 0.48 0.52 1</diffuse></material></visual>
+        <pose>0 0 0.80 0 0 0</pose>
+      </link>
+
+      <!-- Top Beam Header -->
+      <link name="top_header">
+        <collision name="collision"><geometry><box><size>0.40 3.40 0.04</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.40 3.40 0.04</size></box></geometry><material><ambient>0.10 0.15 0.25 1</ambient><diffuse>0.15 0.25 0.40 1</diffuse></material></visual>
+        <pose>0 0 1.15 0 0 0</pose>
+      </link>
+    </model>
+
+    <!-- =========================
+         UPPER LEVEL STORAGE TOTES / BOXES (Static Decoration)
+         Resting on Upper Deck (Z = 0.815m top surface)
+         ========================= -->
+    <model name="tote_left_1">
+      <static>true</static>
+      <pose>-1.10 -1.10 0.89 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.30 0.45 0.15</size></box></geometry><material><ambient>0.12 0.18 0.22 1</ambient><diffuse>0.20 0.30 0.38 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>0.30 0.45 0.15</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="tote_left_2">
+      <static>true</static>
+      <pose>-1.10 0.0 0.89 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.30 0.45 0.15</size></box></geometry><material><ambient>0.12 0.18 0.22 1</ambient><diffuse>0.20 0.30 0.38 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>0.30 0.45 0.15</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="tote_left_3">
+      <static>true</static>
+      <pose>-1.10 1.10 0.89 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.30 0.45 0.15</size></box></geometry><material><ambient>0.12 0.18 0.22 1</ambient><diffuse>0.20 0.30 0.38 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>0.30 0.45 0.15</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="tote_right_1">
+      <static>true</static>
+      <pose>1.10 -1.10 0.89 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.30 0.45 0.15</size></box></geometry><material><ambient>0.12 0.18 0.22 1</ambient><diffuse>0.20 0.30 0.38 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>0.30 0.45 0.15</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="tote_right_2">
+      <static>true</static>
+      <pose>1.10 0.0 0.89 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.30 0.45 0.15</size></box></geometry><material><ambient>0.12 0.18 0.22 1</ambient><diffuse>0.20 0.30 0.38 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>0.30 0.45 0.15</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <model name="tote_right_3">
+      <static>true</static>
+      <pose>1.10 1.10 0.89 0 0 0</pose>
+      <link name="link">
+        <visual name="v"><geometry><box><size>0.30 0.45 0.15</size></box></geometry><material><ambient>0.12 0.18 0.22 1</ambient><diffuse>0.20 0.30 0.38 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>0.30 0.45 0.15</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- =========================
+         FETCHABLE 3cm CUBES (Dynamic, SO-101 Arm Accessible)
+         - Tier 1 Lower Deck (Z = 0.230m)
+         - Tier 2 Middle Deck (Z = 0.530m)
+         ========================= -->
+
+    <!-- LEFT SHELF CUBES -->
+    <!-- Tier 1 Lower Deck (Z = 0.230m) -->
+    <model name="fetch_box_L1">
+      <pose>-1.00 -1.20 0.230 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.70 0.08 0.05 1</ambient><diffuse>0.95 0.12 0.08 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="fetch_box_L2">
+      <pose>-1.00 -0.60 0.230 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.05 0.25 0.75 1</ambient><diffuse>0.08 0.40 0.98 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="fetch_box_L3">
+      <pose>-1.00 0.00 0.230 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.05 0.55 0.15 1</ambient><diffuse>0.08 0.80 0.22 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="fetch_box_L4">
+      <pose>-1.00 0.60 0.230 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.80 0.60 0.02 1</ambient><diffuse>0.98 0.80 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="fetch_box_L5">
+      <pose>-1.00 1.20 0.230 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.02 0.65 0.70 1</ambient><diffuse>0.05 0.85 0.90 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Tier 2 Middle Deck (Z = 0.530m) -->
+    <model name="fetch_box_L6">
+      <pose>-1.00 -0.60 0.530 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.85 0.35 0.02 1</ambient><diffuse>0.98 0.45 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="fetch_box_L7">
+      <pose>-1.00 0.60 0.530 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.05 0.25 0.75 1</ambient><diffuse>0.08 0.40 0.98 1</diffuse></material></visual>
+      </link>
+    </model>
+
+
+    <!-- RIGHT SHELF CUBES -->
+    <!-- Tier 1 Lower Deck (Z = 0.230m) -->
+    <model name="fetch_box_R1">
+      <pose>1.00 -1.20 0.230 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.80 0.60 0.02 1</ambient><diffuse>0.98 0.80 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="fetch_box_R2">
+      <pose>1.00 -0.60 0.230 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.05 0.25 0.75 1</ambient><diffuse>0.08 0.40 0.98 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="fetch_box_R3">
+      <pose>1.00 0.00 0.230 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.70 0.08 0.05 1</ambient><diffuse>0.95 0.12 0.08 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="fetch_box_R4">
+      <pose>1.00 0.60 0.230 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.05 0.55 0.15 1</ambient><diffuse>0.08 0.80 0.22 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="fetch_box_R5">
+      <pose>1.00 1.20 0.230 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.85 0.35 0.02 1</ambient><diffuse>0.98 0.45 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Tier 2 Middle Deck (Z = 0.530m) -->
+    <model name="fetch_box_R6">
+      <pose>1.00 -0.60 0.530 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.05 0.55 0.15 1</ambient><diffuse>0.08 0.80 0.22 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="fetch_box_R7">
+      <pose>1.00 0.60 0.530 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>7.5e-6</ixx><ixy>0.0</ixy><ixz>0.0</ixz>
+            <iyy>7.5e-6</iyy><iyz>0.0</iyz>
+            <izz>7.5e-6</izz>
+          </inertia>
+        </inertial>
+        <collision name="collision">
+          <geometry><box><size>0.03 0.03 0.03</size></box></geometry>
+          <surface>
+            <friction>
+              <ode><mu>1.5</mu><mu2>1.5</mu2></ode>
+            </friction>
+            <contact>
+              <ode><kp>100000.0</kp><kd>100.0</kd><min_depth>0.001</min_depth><max_vel>0.1</max_vel></ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual"><geometry><box><size>0.03 0.03 0.03</size></box></geometry><material><ambient>0.80 0.60 0.02 1</ambient><diffuse>0.98 0.80 0.05 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- =========================
+         COLLECTION / WORKBENCH DROP STATION
+         Front-Right Desk & Collection Bin
+         ========================= -->
+    <model name="workbench_station">
+      <static>true</static>
+      <pose>1.85 -1.85 0.175 0 0 0</pose>
+      <link name="base">
+        <collision name="collision"><geometry><box><size>0.70 0.60 0.35</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.70 0.60 0.35</size></box></geometry>
+          <material><ambient>0.20 0.20 0.22 1</ambient><diffuse>0.35 0.35 0.38 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="collection_bin">
+      <static>true</static>
+      <pose>1.85 -1.85 0.425 0 0 0</pose>
+      <link name="bin">
+        <collision name="collision"><geometry><box><size>0.40 0.35 0.15</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.40 0.35 0.15</size></box></geometry>
+          <material><ambient>0.10 0.15 0.20 1</ambient><diffuse>0.18 0.25 0.35 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- =========================
+         ROBOT SPAWN MARKER
+         ========================= -->
+    <model name="robot_spawn_marker">
+      <static>true</static>
+      <pose>0 -1.80 0.01 0 0 1.5708</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.30</radius><length>0.01</length></cylinder></geometry>
+          <material>
+            <ambient>0.05 0.65 0.05 1</ambient>
+            <diffuse>0.10 0.80 0.10 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Camera Viewpoint -->
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>3.2 -3.2 2.2 0 0.45 2.30</pose>
+      </camera>
+    </gui>
+
+  </world>
+</sdf>
